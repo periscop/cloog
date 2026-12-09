@@ -185,12 +185,19 @@ doc:
 # *                                   Doc                                     *
 # *****************************************************************************/
 
-if HAVE_TEXI2DVI
-pdf_DATA = doc/cloog.pdf
-dist_pdf_DATA = doc/cloog.pdf
+# The texinfo manual is built on request with "make pdf". Only this target
+# needs texinfo and TeX.
+TEXI2DVI = texi2dvi
+
+pdf-local: doc/cloog.pdf
+
 doc/cloog.pdf: doc/cloog.texi doc/gitversion.texi
-	$(TEXI2DVI) -I $(top_builddir)/doc --pdf $< -o $@
-endif
+	$(TEXI2DVI) -I $(top_builddir)/doc --pdf --tidy $< -o $@
+
+CLEANFILES = doc/cloog.pdf
+
+clean-local:
+	-rm -rf cloog.t2d
 
 doc/gitversion.texi: @GIT_INDEX@
 	echo '@set VERSION '`$(top_builddir)/genversion.sh`'' > $@
